@@ -43,7 +43,7 @@ Note: The file "Watershed_Header_File.csv" is required to have that name.  All o
 * Cross_Site_Migration_T1.csv: Specification of location-location movement percentages within a watershed.  Note this doesn't describe normal movement (smolting, spawing), but rather migration from location to location within juvenile life stages, or straying away from the natal location while spawning.
 
 
-## 2017 Updates
+## 2017 Updates ##
 Many updates to the ISEMP life cycle model occurred in 2017, including some drastic simplification of the code, some of which was visible to users, and some not.  In addition, various user requested changes and additions were completed.  Source code and a complete user’s guide, as well as example input files, are available via github at:  
 
 ##1.	Model Simplification##
