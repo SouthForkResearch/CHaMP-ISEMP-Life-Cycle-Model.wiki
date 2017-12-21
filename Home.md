@@ -43,27 +43,27 @@ Note: The file "Watershed_Header_File.csv" is required to have that name.  All o
 * Cross_Site_Migration_T1.csv: Specification of location-location movement percentages within a watershed.  Note this doesn't describe normal movement (smolting, spawing), but rather migration from location to location within juvenile life stages, or straying away from the natal location while spawning.
 
 
-# 2017 Updates #
+## 2017 Updates ##
 Many updates to the ISEMP life cycle model occurred in 2017, including some drastic simplification of the code, some of which was visible to users, and some not.  In addition, various user requested changes and additions were completed.  Source code and a complete user’s guide, as well as example input files, are available via github at:  
 
-## 1.	Model Simplification ##
+# 1.	Model Simplification #
 
 #Simplification of data structures#
 Over time, many of the internal data structures in the code developed into complex, often redundant data structures as the requirements of the model continued to change and evolve and generally become more complex.  In 2017 we radically restructured the data structures in order to meet the wider objectives with a more streamlined code.  This not only allows the code to run a bit faster, but more importantly makes it drastically easier to support and modify the code moving forward.  Many of the additional changes below benefited from the simplified and improved data strcture.
 
-## Reduction in Plus-One Stages from 10 to 5 ##
+# Reduction in Plus-One Stages from 10 to 5 #
 
 No users had any need to allow for plus-one steelhead to remain as plus ones for more than five years, so we reduced the plus one range to 0 to 5.  This allowed for the elimination of several rows from the input file, and decreased time required to run the code.  See section 8.2.6, “One Plus Inputs”, of the life cycle model user’s guide.
 
-## Reduction in Adult Ocean Years from 10 to 6 ##
+# Reduction in Adult Ocean Years from 10 to 6 #
 
 No users had any need to allow for adult fish more than five years old, so we reduced the adult age range to 0 to 5.  This also allowed for the elimination of several rows from the input file, and decreased time required to run the code.  See section 8.2.7, of the life cycle models user’s guide.
 
-## Simplification of wild-hatchery interaction model ##
+# Simplification of wild-hatchery interaction model #
 
 Previously we tracked not only wild and hatchery fish, but two additional generations of wild-hatchery fish interactions, which involved specifying fecundity and relative survival inputs for 11 difference genetic subtypes.  We have reduced this down to only two genetic subtypes:  hatchery or wild.  Any fish emerging from a spawning ground is now considered a wild fish, regardless of whether its parents were wild or hatchery born.
 
-## 2.	Harvest Model Updates ##
+# 2.	Harvest Model Updates #
 The harvest model available to the users was expanded to allow for more complex, more realistic management scenarios.  Previously the user could only input a fixed percentage harvest for each of wild and hatchery fish.  Now the user can allow for a fixed number of fish to pass before harvest begins, then specify a starting harvest rate, and gradually allow that harvest rate to ramp up to a maximum harvest rate.  The min and max harvest rates occur upon meeting user specified escapement targets.  See section 4.10 of the life cycle model user’s guide.  The user must specify four terms for both hatchery and wild fish.
 
 •	Min_Spawn:  The minimum number of spawners allowed passage before any harvest rate is specified.  Can be zero for hatchery fish.
@@ -78,19 +78,19 @@ The true harvest rate is then calculated as follows.
 2.	Harvest = Harvest_Rate_after_min * (Escapement - Min_Spawn)
 3.   Harvest_Rate = Harvest / Escapement
 
-## 3.	Run reconstruction ##
+# 3.	Run reconstruction #
 
 This is described fully in section 5 of the watershed life cycle model user’s guide.  The ISEMP Watershed Model tracks spawners and recruits for each year, to be output and/or plotted by an external function.  This code is has no effect on the working of the model, but rather merely enables generation of Productivity vs Abundance Plots (Section 10.2 of the life cycle mode user’s guide).  The major change to the code was to augment data structures such that was can reconstruct individual brood years after spawning occurs, where spawning may be spread out over multiple years.
 
-## 4.	Density-independent survival entering mainstem. ##
+# 4.	Density-independent survival entering mainstem. #
 
 A density independent survival term has been added for fish entering the mainstem.  This could be set to 1 if the user doesn’t wish for a culling of the population at this stage, which is equivalent to the prior model.  This survival term could be used, for example, to account for pinniped mortality entering the mainstem.  See section 4.10 of the user’s guide.
 
-## 5.	Post-harvest density-independent survival ##
+# 5.	Post-harvest density-independent survival #
 
 Similarly, a density independent survival term has been added for fish post - harvest.  This could be set to 1 if the user doesn’t wish for a culling of the population at this stage, which is equivalent to the prior model.  This survival term could be used to account for mortality between the harvest stage and the spawning grounds.  See section 4.10 of the user’s guide.
 
-## 6.	Mating Pair Functions ##
+# 6.	Mating Pair Functions #
 
 We have made adjustments to the way in which steelhead and resident rainbow interbreed.  Previously, there was no interbreeding between the two groups.  Now, steelhead will preferentially breed with steelhead, and resident rainbows will preferentially breed with resident rainbows; but, if there are extra male in one group, and insufficient males in the other groups to completely fertilize female spawners, then males can fertilize females from the other group.  See the user’s guide section 8.2.13 for full details.  The basic algorithm, provided by Haley Ohm, is as follows.
 
@@ -106,11 +106,11 @@ for spawners.  Assumptions are
 •	Steelhead females preferentially mate with steelhead males, then will mate with rainbow trout males once all of the steelhead males are `gone' (i.e., spawned out).
 •	Rainbow trout females preferentially mate with rainbow trout males, then will mate with steelhead males once all of the rainbow trout males are `gone' (i.e., spawned out).
 
-## 7.	Outputs for Spawners by sex, age, anadromous vs resident, wild vs hatchery ##
+# 7.	Outputs for Spawners by sex, age, anadromous vs resident, wild vs hatchery #
 
 In support of the updated mating pairs functionality, we have modified the output file that gives spawners counts.  We now output spawners for all combinations of sex, age, steelhead (anadromous) vs resident, and wild versus hatchery.  See section 10.1.3 of the user’s guide for details.
 
-## 8.	TBD: Updated hatchery management algorithm ##
+# 8.	TBD: Updated hatchery management algorithm #
 
 Planned for early 2018 is an updated hatchery management algorithm.  In previous versions of the model, the user could simply add a specified number of smolts to each year’s population.  The updated algorithm will allow for management based on each years wild and hatchery returns and PNI objectives.  It will also results in a fraction of wild spawners being removed for hatchery augmentation.
 
