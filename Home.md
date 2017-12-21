@@ -46,16 +46,16 @@ Note: The file "Watershed_Header_File.csv" is required to have that name.  All o
 ## 2017 Updates ##
 Many updates to the ISEMP life cycle model occurred in 2017, including some drastic simplification of the code, some of which was visible to users, and some not.  In addition, various user requested changes and additions were completed.  Source code and a complete user’s guide, as well as example input files, are available via github at:  
 
-##1.	Model Simplification##
+## 1.	Model Simplification ##
 
 #Simplification of data structures#
 Over time, many of the internal data structures in the code developed into complex, often redundant data structures as the requirements of the model continued to change and evolve and generally become more complex.  In 2017 we radically restructured the data structures in order to meet the wider objectives with a more streamlined code.  This not only allows the code to run a bit faster, but more importantly makes it drastically easier to support and modify the code moving forward.  Many of the additional changes below benefited from the simplified and improved data strcture.
 
-#Reduction in Plus-One Stages from 10 to 5#
+# Reduction in Plus-One Stages from 10 to 5 #
 
 No users had any need to allow for plus-one steelhead to remain as plus ones for more than five years, so we reduced the plus one range to 0 to 5.  This allowed for the elimination of several rows from the input file, and decreased time required to run the code.  See section 8.2.6, “One Plus Inputs”, of the life cycle model user’s guide.
 
-#Reduction in Adult Ocean Years from 10 to 6#
+# Reduction in Adult Ocean Years from 10 to 6 #
 
 No users had any need to allow for adult fish more than five years old, so we reduced the adult age range to 0 to 5.  This also allowed for the elimination of several rows from the input file, and decreased time required to run the code.  See section 8.2.7, of the life cycle models user’s guide.
 
