@@ -82,15 +82,21 @@ The true harvest rate is then calculated as follows.
 
 This is described fully in section 5 of the watershed life cycle model user’s guide.  The ISEMP Watershed Model tracks spawners and recruits for each year, to be output and/or plotted by an external function.  This code is has no effect on the working of the model, but rather merely enables generation of Productivity vs Abundance Plots (Section 10.2 of the life cycle mode user’s guide).  The major change to the code was to augment data structures such that was can reconstruct individual brood years after spawning occurs, where spawning may be spread out over multiple years.
 
-## 4.	Density-independent survival entering mainstem. ##
+
+#  4.	Chinook Sub-Yearlings ##
+
+Chinook may now smolt as sub-yearlings (i.e. in the fall) or they may, as in previous versions of the code, smolt as yearlings.  Users now specify a survival term for both sub-yearlings and yearlings, as well as a proportion of the fish that smolt as sub-yearlings.  The fraction of sub-yearlings is specified independently for males and females.  See section 8.2.5 of the user’s guide for full detals.
+
+
+## 5.	Density-independent survival entering mainstem. ##
 
 A density independent survival term has been added for fish entering the mainstem.  This could be set to 1 if the user doesn’t wish for a culling of the population at this stage, which is equivalent to the prior model.  This survival term could be used, for example, to account for pinniped mortality entering the mainstem.  See section 4.10 of the user’s guide.
 
-## 5.	Post-harvest density-independent survival ##
+## 6.	Post-harvest density-independent survival ##
 
 Similarly, a density independent survival term has been added for fish post - harvest.  This could be set to 1 if the user doesn’t wish for a culling of the population at this stage, which is equivalent to the prior model.  This survival term could be used to account for mortality between the harvest stage and the spawning grounds.  See section 4.10 of the user’s guide.
 
-## 6.	Mating Pair Functions ##
+## 7.	Mating Pair Functions ##
 
 We have made adjustments to the way in which steelhead and resident rainbow interbreed.  Previously, there was no interbreeding between the two groups.  Now, steelhead will preferentially breed with steelhead, and resident rainbows will preferentially breed with resident rainbows; but, if there are extra male in one group, and insufficient males in the other groups to completely fertilize female spawners, then males can fertilize females from the other group.  See the user’s guide section 8.2.13 for full details.  The basic algorithm, provided by Haley Ohm, is as follows.
 
@@ -106,11 +112,11 @@ for spawners.  Assumptions are
 •	Steelhead females preferentially mate with steelhead males, then will mate with rainbow trout males once all of the steelhead males are `gone' (i.e., spawned out).
 •	Rainbow trout females preferentially mate with rainbow trout males, then will mate with steelhead males once all of the rainbow trout males are `gone' (i.e., spawned out).
 
-## 7.	Outputs for Spawners by sex, age, anadromous vs resident, wild vs hatchery ##
+## 8.	Outputs for Spawners by sex, age, anadromous vs resident, wild vs hatchery ##
 
 In support of the updated mating pairs functionality, we have modified the output file that gives spawners counts.  We now output spawners for all combinations of sex, age, steelhead (anadromous) vs resident, and wild versus hatchery.  See section 10.1.3 of the user’s guide for details.
 
-## 8.	TBD: Updated hatchery management algorithm ##
+## 9.	TBD: Updated hatchery management algorithm ##
 
 Planned for early 2018 is an updated hatchery management algorithm.  In previous versions of the model, the user could simply add a specified number of smolts to each year’s population.  The updated algorithm will allow for management based on each years wild and hatchery returns and PNI objectives.  It will also results in a fraction of wild spawners being removed for hatchery augmentation.
 
